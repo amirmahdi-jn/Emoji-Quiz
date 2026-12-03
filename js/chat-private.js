@@ -268,20 +268,18 @@ async function loadChatsList(container) {
         const avatar = profile.custom_avatar_url || defaultAvatar;
 
         const row = document.createElement('div');
-        row.className = 'user-card private-list-card';
+        row.className = 'friend-list-item';
         row.innerHTML = `
             <div class="user-card-info">
                 <div class="user-avatar-frame ${getFrameClass(profile.active_frame)}"><img src="${avatar}"></div>
-                <div class="user-card-details">
+                <div style="display:flex; flex-direction:column; gap:4px;">
                     <span>${chat.name} ${getVerifiedIcon(chat.name)}</span>
                     ${getStatusHTML(chat.name, profile.last_seen)}
-                    <small class="private-last-message">${chat.lastMessage || ''}</small>
+                    <small style="color:var(--text-muted);">${chat.lastMessage || ''}</small>
                 </div>
             </div>
-            <div class="private-card-actions">
-                ${chat.unread > 0 ? `<span class="badge private-unread-badge">${chat.unread}</span>` : ''}
-                <button class="user-card-action" onclick="openPrivateChat('${chat.name}', '${avatar}')">ورود به چت</button>
-            </div>
+            ${chat.unread > 0 ? `<span class="badge">${chat.unread}</span>` : ''}
+            <button class="user-card-action" onclick="openPrivateChat('${chat.name}', '${avatar}')">ورود به چت</button>
         `;
         container.appendChild(row);
     });
@@ -318,21 +316,18 @@ async function loadFriendsList(container) {
         const avatar = profile.custom_avatar_url || defaultAvatar;
 
         const row = document.createElement('div');
-        row.className = 'user-card private-list-card';
+        row.className = 'friend-list-item';
         row.innerHTML = `
             <div class="user-card-info">
                 <div class="user-avatar-frame ${getFrameClass(profile.active_frame)}"><img src="${avatar}"></div>
-                <div class="user-card-details">
+                <div style="display:flex; flex-direction:column; gap:4px;">
                     <span>${otherUser} ${getVerifiedIcon(otherUser)}</span>
                     ${getStatusHTML(otherUser, profile.last_seen)}
                 </div>
             </div>
-            <div class="private-card-actions">
-                <button class="user-card-action" onclick="openPrivateChat('${otherUser}', '${avatar}')">ورود به چت</button>
-                <button class="trash-btn" onclick="openDeleteFriendModal('${otherUser}')">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                </button>
-            </div>
+            <button class="trash-btn" onclick="openDeleteFriendModal('${otherUser}')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
         `;
         container.appendChild(row);
     });
@@ -393,23 +388,17 @@ async function loadRequestsList(container) {
         const avatar = profile.custom_avatar_url || defaultAvatar;
 
         const row = document.createElement('div');
-        row.className = 'user-card request-user-card';
+        row.className = 'friend-list-item';
         row.innerHTML = `
             <div class="user-card-info">
                 <div class="user-avatar-frame ${getFrameClass(profile.active_frame)}"><img src="${avatar}"></div>
-                <div class="user-card-details">
+                <div style="display:flex; flex-direction:column; gap:4px;">
                     <span>${req.sender_name} ${getVerifiedIcon(req.sender_name)}</span>
                     ${getStatusHTML(req.sender_name, profile.last_seen)}
-                    <div class="request-created-at">
-                        <span>${getPersianDateString(req.created_at)}</span>
-                        <span>${getPersianTime(req.created_at)}</span>
-                    </div>
                 </div>
             </div>
-            <div class="private-card-actions request-actions">
-                <button class="user-card-action accept" onclick="acceptFriendRequest(${req.id})">تایید</button>
-                <button class="user-card-action reject" onclick="rejectFriendRequest(${req.id})">رد</button>
-            </div>
+            <button class="user-card-action" style="background:#22c55e;" onclick="acceptFriendRequest(${req.id})">تایید</button>
+            <button class="user-card-action" style="background:#ef4444;" onclick="rejectFriendRequest(${req.id})">رد</button>
         `;
         container.appendChild(row);
     });
@@ -427,49 +416,33 @@ async function rejectFriendRequest(reqId) {
     switchPrivateTab('requests');
 }
 
-function closePrivateChatView() {
-    const panelScreen = document.getElementById('panel-screen');
-    if (panelScreen) panelScreen.classList.remove('private-chat-open');
-    activePrivateChat = null;
-    if (privateChatSubscription) {
-        supabaseClient.removeChannel(privateChatSubscription);
-        privateChatSubscription = null;
-    }
-    renderPanelContent('private-chat');
-}
-
 function openPrivateChat(name, avatar) {
     activePrivateChat = name;
     currentChatContext = 'private';
 
-    const panelScreen = document.getElementById('panel-screen');
-    if (panelScreen) panelScreen.classList.add('private-chat-open');
-
     const panelContent = document.getElementById('panel-content');
     panelContent.innerHTML = `
-        <div class="private-chat-view">
-            <div class="private-chat-header">
-                <button class="back-btn" onclick="closePrivateChatView()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8L2 12L6 16"/><path d="M2 12H22"/></svg>
-                </button>
-                <div class="user-avatar-frame">
-                    <img src="${avatar}">
-                </div>
-                <div class="name-status">
-                    <span>${name}</span>
-                    ${getStatusHTML(name, cachedAvatarMap[name]?.last_seen)}
-                </div>
+        <div class="private-chat-header">
+            <button class="back-btn" onclick="renderPanelContent('private-chat')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8L2 12L6 16"/><path d="M2 12H22"/></svg>
+            </button>
+            <div class="user-avatar-frame">
+                <img src="${avatar}">
             </div>
-            <div id="private-messages-container" class="private-chat-messages"></div>
-            <div class="private-input-row">
-                <button class="send-msg-btn" onclick="sendPrivateMessage()" aria-label="ارسال پیام">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
-                </button>
-                <textarea id="private-chat-input" placeholder="پیام خود را بنویسید..." rows="1" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px';"></textarea>
-                <button class="sticker-open-btn" onclick="openStickerPicker()" aria-label="استیکر">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sticker preview-icon"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/><path d="M8 13h.01"/><path d="M16 13h.01"/><path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1"/></svg>
-                </button>
+            <div class="name-status">
+                <span>${name}</span>
+                ${getStatusHTML(name, cachedAvatarMap[name]?.last_seen)}
             </div>
+        </div>
+        <div id="private-messages-container" class="private-messages-container"></div>
+        <div class="chat-input-row">
+            <button class="send-msg-btn" onclick="sendPrivateMessage()" aria-label="ارسال پیام">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-7.93-3.18a2 2 0 0 1-1.112-1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+            </button>
+            <textarea id="private-chat-input" placeholder="پیام خود را بنویسید..." rows="1" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px';"></textarea>
+            <button class="sticker-open-btn" onclick="openStickerPicker()" aria-label="استیکر">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sticker preview-icon"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/><path d="M8 13h.01"/><path d="M16 13h.01"/><path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1"/></svg>
+            </button>
         </div>
     `;
 
