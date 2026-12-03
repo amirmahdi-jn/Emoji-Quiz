@@ -648,3 +648,47 @@
 #custom-alert-modal {
     z-index: 2147483647 !important;
 }
+
+#panel-screen.private-chat-open .private-chat-header {
+    position: relative;
+    direction: ltr;
+    justify-content: flex-end;
+    padding-left: 58px;
+    padding-right: 15px;
+}
+
+#panel-screen.private-chat-open .private-chat-header .back-btn {
+    position: absolute;
+    left: 15px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    order: initial;
+}
+
+#panel-screen.private-chat-open .private-chat-header .user-avatar-frame {
+    order: 0;
+    flex-shrink: 0;
+}
+
+#panel-screen.private-chat-open .private-chat-header .name-status {
+    order: 1;
+    direction: rtl;
+    text-align: right;
+    align-items: flex-start;
+}
+
+#panel-screen.private-chat-open .private-message-footer {
+    justify-content: flex-start;
+    direction: ltr;
+}
+
+#panel-screen.private-chat-open .private-input-row {
+    margin-top: auto;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+#panel-screen.private-chat-open .private-input-row textarea {
+    align-self: flex-end;
+}
