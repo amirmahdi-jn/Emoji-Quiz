@@ -40,6 +40,7 @@ function showCustomAlert(title, message, type = 'error') {
         titleEl.style.color = '#ef4444';
     }
 
+    modal.style.zIndex = '1200';
     modal.classList.add('active');
 }
 
@@ -216,7 +217,7 @@ async function handleAvatarUpload(event) {
             console.error("Avatar Upload Error:", error);
             showCustomAlert('خطا در آپلود', 'لطفا اینترنت خود را بررسی کنید.', 'error');
             if (previewEl) previewEl.src = currentCustomAvatarUrl ? currentCustomAvatarUrl : defaultAvatar;
-            return; 
+            return;
         }
 
         const { data: { publicUrl } } = supabaseClient.storage.from('avatars').getPublicUrl(fileName);
