@@ -715,3 +715,33 @@
 #panel-screen.private-chat-open .private-input-row textarea {
     align-self: flex-end;
 }
+
+#panel-screen.private-chat-open .panel-content {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+#panel-screen.private-chat-open .private-chat-view {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+}
+
+#panel-screen.private-chat-open .private-chat-messages {
+    flex: 1 1 0;
+    min-height: 0;
+    padding-bottom: 16px;
+}
+
+#panel-screen.private-chat-open .private-input-row {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex: 0 0 auto;
+    margin-top: 0;
+    width: 100%;
+    z-index: 5;
+}
