@@ -317,3 +317,190 @@
 
 .sticker-open-btn { position: relative; z-index: 1; }
 .sticker-open-btn svg { width: 24px; height: 24px; }
+
+.private-list-card {
+    width: 100%;
+    box-sizing: border-box;
+    gap: 10px;
+}
+
+.user-card-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.user-card-details > span {
+    overflow-wrap: anywhere;
+}
+
+.private-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.private-card-actions .user-card-action {
+    white-space: nowrap;
+}
+
+.private-unread-badge {
+    position: static;
+    flex-shrink: 0;
+}
+
+.private-last-message {
+    display: block;
+    max-width: 100%;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.request-user-card {
+    align-items: center;
+}
+
+.request-created-at {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    direction: rtl;
+}
+
+.request-created-at span {
+    font-size: inherit;
+    font-weight: normal;
+    color: var(--text-muted);
+}
+
+.request-actions .accept {
+    background: #16a34a;
+}
+
+.request-actions .reject {
+    background: #dc2626;
+}
+
+#panel-screen.private-chat-open .header,
+#panel-screen.private-chat-open .panel-tabs {
+    display: none;
+}
+
+#panel-screen.private-chat-open .panel-content {
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+}
+
+.private-chat-view {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #0d0518;
+}
+
+.private-chat-header {
+    direction: rtl;
+    justify-content: flex-start;
+    gap: 12px;
+    flex-shrink: 0;
+    min-height: 68px;
+    box-sizing: border-box;
+    padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.private-chat-header .back-btn {
+    flex-shrink: 0;
+}
+
+.private-chat-header .user-avatar-frame {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.private-chat-header .name-status {
+    min-width: 0;
+    flex: 1;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.private-chat-header .name-status > span {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.private-chat-messages {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overscroll-behavior: contain;
+}
+
+.private-input-row {
+    flex-shrink: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+}
+
+.private-input-row .send-msg-btn,
+.private-input-row .sticker-open-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+}
+
+.private-input-row textarea {
+    min-width: 0;
+    min-height: 42px;
+    max-height: 120px;
+    line-height: 1.5;
+}
+
+@media (max-width: 360px) {
+    .private-list-card {
+        padding: 9px;
+        gap: 6px;
+    }
+
+    .private-card-actions {
+        gap: 5px;
+    }
+
+    .private-card-actions .user-card-action {
+        padding: 7px 8px;
+        font-size: 0.7rem;
+    }
+
+    .request-created-at {
+        font-size: 0.62rem;
+    }
+}
